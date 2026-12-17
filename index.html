@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaUI Studio — Diseñador Avanzado de Interfaces Móviles</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="studio-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">◈</span>
+          <span class="brand-name">NovaUI Studio</span>
+          <span class="brand-badge">v1.0</span>
+        </div>
+        <input id="project-name-input" class="project-name-input" type="text" value="Mi App Móvil" title="Nombre del proyecto" />
+      </div>
+
+      <div class="topbar-center">
+        <button id="btn-undo" class="icon-btn" title="Deshacer (Ctrl+Z)">↶</button>
+        <button id="btn-redo" class="icon-btn" title="Rehacer (Ctrl+Y)">↷</button>
+        <span class="divider-v"></span>
+        <select id="device-preset" class="studio-select" title="Dispositivo objetivo">
+          <option value="iphone16pro">iPhone 16 Pro (393×852)</option>
+          <option value="iphonese">iPhone SE (375×667)</option>
+          <option value="pixel9">Pixel 9 (412×915)</option>
+          <option value="galaxys24">Galaxy S24 (360×780)</option>
+        </select>
+        <button id="btn-toggle-grid" class="icon-btn active" title="Mostrar/Ocultar cuadrícula">#</button>
+        <button id="btn-toggle-snap" class="icon-btn active" title="Ajustar a cuadrícula (Snap)">⊞</button>
+        <span class="divider-v"></span>
+        <button id="btn-zoom-out" class="icon-btn" title="Alejar">−</button>
+        <span id="zoom-label" class="zoom-label">85%</span>
+        <button id="btn-zoom-in" class="icon-btn" title="Acercar">+</button>
+        <button id="btn-zoom-fit" class="icon-btn" title="Ajustar vista">⊡</button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-open-tokens" class="ghost-btn" title="Tokens de diseño globales">🎨 Tokens</button>
+        <button id="btn-open-import" class="ghost-btn" title="Importar proyecto o código">⤓ Importar</button>
+        <button id="btn-open-export" class="primary-btn" title="Exportar a formatos legibles y código">⤒ Exportar</button>
+        <button id="btn-play-prototype" class="play-btn" title="Ejecutar prototipo interactivo">▶ Probar</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar sidebar-left">
+        <div class="panel-tabs" role="tablist">
+          <button class="panel-tab active" data-tab="components">Componentes</button>
+          <button class="panel-tab" data-tab="layers">Capas</button>
+          <button class="panel-tab" data-tab="screens">Pantallas</button>
+        </div>
+
+        <!-- Components Panel -->
+        <div id="tab-components" class="tab-content active">
+          <div class="sidebar-search">
+            <input id="component-search" type="text" placeholder="Buscar componente..." />
+          </div>
+          <div id="components-catalog" class="components-catalog"></div>
+        </div>
+
+        <!-- Layers Panel -->
+        <div id="tab-layers" class="tab-content">
+          <div class="layers-toolbar">
+            <span class="section-mini-title">Árbol de capas</span>
+            <button id="btn-add-layer-rect" class="mini-btn" title="Agregar rectángulo">+ Contenedor</button>
+          </div>
+          <ul id="layers-list" class="layers-list"></ul>
+        </div>
+
+        <!-- Screens Panel -->
+        <div id="tab-screens" class="tab-content">
+          <div class="layers-toolbar">
+            <span class="section-mini-title">Pantallas del proyecto</span>
+            <button id="btn-add-screen" class="mini-btn">+ Pantalla</button>
+          </div>
+          <ul id="screens-list" class="screens-list"></ul>
+          <div class="templates-box">
+            <div class="section-mini-title">Plantillas rápidas</div>
+            <div id="templates-grid" class="templates-grid"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER CANVAS -->
+      <main id="canvas-viewport" class="canvas-viewport">
+        <div id="canvas-stage" class="canvas-stage">
+          <div id="device-frame" class="device-frame">
+            <div class="device-notch" id="device-notch"></div>
+            <div class="device-status-bar">
+              <span class="status-time">9:41</span>
+              <span class="status-icons">▲▲▲ 5G ▮</span>
+            </div>
+            <div id="artboard" class="artboard" tabindex="0"></div>
+            <div class="device-home-indicator"></div>
+          </div>
+          <div id="smart-guides" class="smart-guides"></div>
+        </div>
+        <div class="canvas-footer">
+          <span id="status-screen-info">Pantalla: Inicio • 0 elementos</span>
+          <span id="status-hint">Arrastra para mover · Esquinas para redimensionar · Supr para borrar · Ctrl+D duplicar</span>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR (INSPECTOR) -->
+      <aside class="sidebar sidebar-right">
+        <div class="inspector-header">
+          <span id="inspector-title">Inspector</span>
+          <span id="inspector-type-badge" class="type-badge">Pantalla</span>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPORT -->
+  <div id="modal-export" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="export-modal-title">Exportar interfaz</h2>
+          <p class="modal-subtitle">Convierte tu diseño a formatos legibles para editores de código o para re-importar en NovaUI Studio.</p>
+        </div>
+        <button class="modal-close" data-close="modal-export">×</button>
+      </div>
+      <div class="modal-body export-layout">
+        <div class="export-sidebar">
+          <div class="export-group-label">Proyecto Editable</div>
+          <button class="format-btn active" data-format="novaui-json">
+            <strong>NovaUI JSON (.novaui.json)</strong>
+            <span>Pérdida cero · Re-importable</span>
+          </button>
+          <button class="format-btn" data-format="design-tokens">
+            <strong>W3C Design Tokens (.json)</strong>
+            <span>Colores, tipografía y espaciado</span>
+          </button>
+
+          <div class="export-group-label">Código para Apps Móviles</div>
+          <button class="format-btn" data-format="flutter">
+            <strong>Flutter / Dart (.dart)</strong>
+            <span>StatelessWidget listo para IDE</span>
+          </button>
+          <button class="format-btn" data-format="react-native">
+            <strong>React Native / Expo (.jsx)</strong>
+            <span>Componentes + StyleSheet</span>
+          </button>
+          <button class="format-btn" data-format="swiftui">
+            <strong>SwiftUI (.swift)</strong>
+            <span>iOS declarativo nativo</span>
+          </button>
+          <button class="format-btn" data-format="compose">
+            <strong>Jetpack Compose (.kt)</strong>
+            <span>Android Kotlin moderno</span>
+          </button>
+
+          <div class="export-group-label">Web & Vectorial</div>
+          <button class="format-btn" data-format="html">
+            <strong>HTML + CSS (.html)</strong>
+            <span>Vista previa independiente</span>
+          </button>
+          <button class="format-btn" data-format="svg">
+            <strong>SVG Vectorial (.svg)</strong>
+            <span>Compatible con Figma / Penpot</span>
+          </button>
+
+          <div class="export-scope-box">
+            <label for="export-scope">Alcance:</label>
+            <select id="export-scope" class="studio-select">
+              <option value="current">Pantalla actual</option>
+              <option value="all">Todo el proyecto (si aplica)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="export-preview-pane">
+          <div class="export-preview-bar">
+            <span id="export-filename" class="mono-pill">proyecto.novaui.json</span>
+            <div class="export-actions">
+              <button id="btn-copy-export" class="ghost-btn">Copiar código</button>
+              <button id="btn-download-export" class="primary-btn">Descargar archivo</button>
+            </div>
+          </div>
+          <textarea id="export-code-output" class="code-output" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT -->
+  <div id="modal-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="import-modal-title">Importar diseño o código</h2>
+          <p class="modal-subtitle">Carga archivos <code>.novaui.json</code>, <code>.tokens.json</code>, JSON estilo Figma, <code>.html</code> o <code>.svg</code> para seguir diseñando.</p>
+        </div>
+        <button class="modal-close" data-close="modal-import">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="import-dropzone" id="import-dropzone">
+          <input id="import-file-input" type="file" accept=".json,.html,.htm,.svg,.txt" hidden />
+          <p><strong>Arrastra un archivo aquí</strong> o <button id="btn-browse-import" class="link-btn" type="button">selecciona desde tu equipo</button></p>
+          <span class="muted">Formatos soportados: NovaUI JSON, W3C Design Tokens, Figma-like JSON, HTML, SVG</span>
+        </div>
+
+        <label class="field-label" for="import-text-input">O pega el contenido directamente:</label>
+        <textarea id="import-text-input" class="code-output import-textarea" placeholder='Pega aquí tu JSON (.novaui.json), SVG, HTML o tokens...' spellcheck="false"></textarea>
+
+        <div id="import-analysis" class="import-analysis hidden"></div>
+
+        <div class="import-options-row">
+          <label class="inline-check">
+            <input type="radio" name="import-mode" value="replace" checked />
+            Reemplazar proyecto / pantalla actual
+          </label>
+          <label class="inline-check">
+            <input type="radio" name="import-mode" value="merge" />
+            Añadir como pantallas nuevas
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-analyze-import" class="ghost-btn">Validar contenido</button>
+          <button id="btn-confirm-import" class="primary-btn">Importar y abrir en lienzo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DESIGN TOKENS -->
+  <div id="modal-tokens" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tokens-modal-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="tokens-modal-title">Design Tokens globales</h2>
+          <p class="modal-subtitle">Define la identidad visual reutilizable del sistema de diseño.</p>
+        </div>
+        <button class="modal-close" data-close="modal-tokens">×</button>
+      </div>
+      <div id="tokens-editor-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btn-export-tokens-quick" class="ghost-btn">Exportar tokens JSON</button>
+        <button id="btn-apply-tokens" class="primary-btn">Guardar tokens</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROTOTYPE PLAYER -->
+  <div id="modal-prototype" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="prototype-shell">
+      <div class="prototype-bar">
+        <span id="proto-screen-name">Vista previa interactiva</span>
+        <div class="prototype-controls">
+          <button id="btn-proto-restart" class="ghost-btn">↺ Reiniciar</button>
+          <button class="primary-btn" data-close="modal-prototype">Salir del prototipo</button>
+        </div>
+      </div>
+      <div class="prototype-stage">
+        <div id="proto-device" class="device-frame proto-device">
+          <div class="device-notch"></div>
+          <div class="device-status-bar">
+            <span class="status-time">9:41</span>
+            <span class="status-icons">▲▲▲ 5G ▮</span>
+          </div>
+          <div id="proto-artboard" class="artboard proto-artboard"></div>
+          <div class="device-home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/importers.js"></script>
+  <script src="js/prototype.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

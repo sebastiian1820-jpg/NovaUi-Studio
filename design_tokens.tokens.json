@@ -1,0 +1,20 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "color": {
+    "primary": { "$value": "#4F46E5", "$type": "color" },
+    "secondary": { "$value": "#0EA5E9", "$type": "color" },
+    "accent": { "$value": "#10B981", "$type": "color" },
+    "background": { "$value": "#F8FAFC", "$type": "color" },
+    "surface": { "$value": "#FFFFFF", "$type": "color" },
+    "text": { "$value": "#0F172A", "$type": "color" }
+  },
+  "typography": {
+    "fontFamily": { "$value": "Inter, system-ui, sans-serif", "$type": "fontFamily" },
+    "baseSize": { "$value": "14px", "$type": "dimension" },
+    "headingWeight": { "$value": 700, "$type": "fontWeight" }
+  },
+  "spacing": {
+    "base": { "$value": "8px", "$type": "dimension" },
+    "radius": { "$value": "16px", "$type": "dimension" }
+  }
+}

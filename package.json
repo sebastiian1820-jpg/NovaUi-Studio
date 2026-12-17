@@ -1,0 +1,22 @@
+{
+  "name": "novaui-studio",
+  "version": "1.0.0",
+  "description": "Diseñador visual avanzado de interfaces móviles con exportación/importación multiformato (JSON, Tokens, Flutter, React Native, SwiftUI, Jetpack Compose, HTML, SVG).",
+  "private": false,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "python3 tests/smoke_test.py"
+  },
+  "keywords": [
+    "ui-builder",
+    "mobile-ui",
+    "figma-alternative",
+    "flutter",
+    "react-native",
+    "swiftui",
+    "jetpack-compose",
+    "design-tokens",
+    "prototyping"
+  ],
+  "license": "MIT"
+}

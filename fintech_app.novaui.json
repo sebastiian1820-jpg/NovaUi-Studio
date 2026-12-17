@@ -1,0 +1,83 @@
+{
+  "schema": "novaui.project/1.0",
+  "name": "FinPay Ejemplo",
+  "updatedAt": "2026-12-16T12:00:00.000Z",
+  "devicePreset": "iphone16pro",
+  "tokens": {
+    "colors": {
+      "primary": "#4F46E5",
+      "secondary": "#0EA5E9",
+      "accent": "#10B981",
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text": "#0F172A",
+      "muted": "#64748B",
+      "danger": "#EF4444"
+    },
+    "typography": {
+      "fontFamily": "Inter, system-ui, sans-serif",
+      "baseSize": 14,
+      "headingWeight": "700"
+    },
+    "spacing": { "base": 8, "radius": 16 }
+  },
+  "screens": [
+    {
+      "id": "scr_home",
+      "name": "Resumen",
+      "backgroundColor": "#F8FAFC",
+      "elements": [
+        {
+          "id": "el_hdr", "type": "appbar", "name": "Header",
+          "x": 0, "y": 40, "width": 393, "height": 58,
+          "text": "FinPay", "fill": "#FFFFFF", "color": "#0F172A",
+          "fontSize": 18, "fontWeight": "700", "radius": 0,
+          "stroke": "#E2E8F0", "strokeWidth": 1, "opacity": 1,
+          "shadow": "none", "align": "left", "visible": true, "locked": false
+        },
+        {
+          "id": "el_bal", "type": "card", "name": "Saldo",
+          "x": 20, "y": 120, "width": 353, "height": 148,
+          "text": "$ 245,800.00", "subtext": "Saldo total disponible",
+          "fill": "#4F46E5", "color": "#FFFFFF", "fontSize": 28, "fontWeight": "700",
+          "radius": 22, "stroke": "transparent", "strokeWidth": 0, "opacity": 1,
+          "shadow": "lg", "align": "left", "visible": true, "locked": false,
+          "action": { "type": "navigate", "targetScreenId": "scr_send", "transition": "slide" }
+        },
+        {
+          "id": "el_btn", "type": "button", "name": "Enviar dinero",
+          "x": 20, "y": 292, "width": 353, "height": 50,
+          "text": "Enviar dinero", "fill": "#0F172A", "color": "#FFFFFF",
+          "fontSize": 15, "fontWeight": "600", "radius": 14,
+          "stroke": "transparent", "strokeWidth": 0, "opacity": 1,
+          "shadow": "sm", "align": "center", "visible": true, "locked": false,
+          "action": { "type": "navigate", "targetScreenId": "scr_send", "transition": "slide" }
+        }
+      ]
+    },
+    {
+      "id": "scr_send",
+      "name": "Enviar",
+      "backgroundColor": "#F8FAFC",
+      "elements": [
+        {
+          "id": "el_back", "type": "appbar", "name": "Header Enviar",
+          "x": 0, "y": 40, "width": 393, "height": 58,
+          "text": "← Volver", "fill": "#FFFFFF", "color": "#0F172A",
+          "fontSize": 17, "fontWeight": "700", "radius": 0,
+          "stroke": "#E2E8F0", "strokeWidth": 1, "opacity": 1,
+          "shadow": "none", "align": "left", "visible": true, "locked": false,
+          "action": { "type": "navigate", "targetScreenId": "scr_home", "transition": "fade" }
+        },
+        {
+          "id": "el_inp", "type": "input", "name": "Destinatario",
+          "x": 20, "y": 130, "width": 353, "height": 50,
+          "text": "Alias o CBU", "fill": "#FFFFFF", "color": "#64748B",
+          "fontSize": 14, "fontWeight": "400", "radius": 12,
+          "stroke": "#CBD5E1", "strokeWidth": 1, "opacity": 1,
+          "shadow": "none", "align": "left", "visible": true, "locked": false
+        }
+      ]
+    }
+  ]
+}
